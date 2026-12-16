@@ -1,0 +1,1 @@
+SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x0ddb", RUN+="/bin/sh -c 'chown root:fpga %S%p/resource2 && chmod 660 %S%p/resource2'"

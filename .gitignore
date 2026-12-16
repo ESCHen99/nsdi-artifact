@@ -1,0 +1,36 @@
+# Hugepage mount
+host/huge/
+
+# Compiled binaries & kernel module build outputs
+host/hash/nsdi/e2e_policy
+host/hash/nsdi/cam/cam
+host/hash/nsdi/cam/cam_gen
+host/hash/nsdi/cam/cam_bench
+host/cust_log/test_cust_log
+*.o
+*.ko
+*.mod
+*.mod.c
+*.cmd
+.*.cmd
+Module.symvers
+modules.order
+
+# Runtime debug/scratch outputs from e2e_policy
+debug_cam_after.log
+debug_cam.log
+addr_map.txt
+cam_ar_file.txt
+cam_aw_file.txt
+e2e_histograms.json
+*.log
+
+# Generated CAM YAML configs inside sweep data dirs
+host/hash/nsdi/alpha-sweep/*/data/cam_top_*.yaml
+
+# Verilator & Python caches
+obj_dir/
+*.vcd
+__pycache__/
+*.pyc
+.cache/
