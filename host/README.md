@@ -1,4 +1,4 @@
-# NSDI Artifact — CXL FPGA Key-Value Store (Figures 8 & 9)
+# NSDI Artifact: CXL FPGA Key-Value Store (Figures 8 & 9)
 
 Self-contained host-side source, kernel drivers, experiment runners, plotting scripts, and raw data for reproducing **Figure 8** and **Figure 9** of the paper.
 
@@ -31,20 +31,20 @@ Final paper PDFs are copied into `reproduced_figures/`:
 
 ## Directory Layout
 
-- `reproduce.sh` — End-to-end build, bitstream check, sweep runner, plotter, and `paper_reference/` comparator.
-- `setup.sh` — Enables PCIe `2a:00.1`, reserves 1 GiB hugepages, fixes CPU frequency, and creates `/dev/shm/.agilex_kv_setup`.
-- `udev/99-fpga-bar.rules` — Udev rule granting `fpga` group read/write on PCIe `8086:0ddb` `resource2` BAR (copy to `/etc/udev/rules.d/`).
-- `dma/` — `fpga_buf` Linux kernel module (`/dev/fpga_buf`).
-- `cust_log/` — `cust_log` Linux kernel module (`/dev/cust_log`).
-- `cli.hpp`, `utils/error.h`, `hash/{kv-e2e.hpp,big_zipf.hpp,e2e.hpp,cust_log_entry.hpp}` — Shared C++ headers.
-- `hash/cam_config/top_1.5_1M.yaml` — Default static CAM config used by `get-set-sweep.py --cam`.
+- `reproduce.sh`: End-to-end build, bitstream check, sweep runner, plotter, and `paper_reference/` comparator.
+- `setup.sh`: Enables PCIe `2a:00.1`, reserves 1 GiB hugepages, fixes CPU frequency, and creates `/dev/shm/.agilex_kv_setup`.
+- `udev/99-fpga-bar.rules`: Udev rule granting `fpga` group read/write on PCIe `8086:0ddb` `resource2` BAR (copy to `/etc/udev/rules.d/`).
+- `dma/`: `fpga_buf` Linux kernel module (`/dev/fpga_buf`).
+- `cust_log/`: `cust_log` Linux kernel module (`/dev/cust_log`).
+- `cli.hpp`, `utils/error.h`, `hash/{kv-e2e.hpp,big_zipf.hpp,e2e.hpp,cust_log_entry.hpp}`: Shared C++ headers.
+- `hash/cam_config/top_1.5_1M.yaml`: Default static CAM config used by `get-set-sweep.py --cam`.
 - `hash/nsdi/`
-  - `e2e_policy.cpp`, `Makefile` — Main FPGA KV-store runner (`e2e_policy`, with dynamic per-epoch CAM programming restored).
-  - `cam/` — Static CAM generator/programmer (`cam`, `cam_gen`, `cam_bench`).
-  - `alpha-sweep/` — Figure 8(a, b, c, f) sweep (`alpha-sweep.py`, supports `--key-range` and `--alphas`), plotter (`alpha-plot.py`), and data.
-  - `get-set-sweep/` — Figure 8(d, e) sweep (`get-set-sweep.py`), plotter (`get-set-plot.py`), and data.
-  - `timeline-sweep/` — Figure 9 key-drift runner (`timeline.sh`), plotter (`timeline.py`), and data.
-- `paper_reference/` — Original paper CSVs and timeline logs preserved for side-by-side comparison.
+  - `e2e_policy.cpp`, `Makefile`: Main FPGA KV-store runner (`e2e_policy`, with dynamic per-epoch CAM programming restored).
+  - `cam/`: Static CAM generator/programmer (`cam`, `cam_gen`, `cam_bench`).
+  - `alpha-sweep/`: Figure 8(a, b, c, f) sweep (`alpha-sweep.py`, supports `--key-range` and `--alphas`), plotter (`alpha-plot.py`), and data.
+  - `get-set-sweep/`: Figure 8(d, e) sweep (`get-set-sweep.py`), plotter (`get-set-plot.py`), and data.
+  - `timeline-sweep/`: Figure 9 key-drift runner (`timeline.sh`), plotter (`timeline.py`), and data.
+- `paper_reference/`: Original paper CSVs and timeline logs preserved for side-by-side comparison.
 
 ## FPGA Bitstream & Kernel Modules
 

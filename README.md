@@ -1,12 +1,12 @@
-# NSDI '27 Artifact — CXL FPGA Key-Value Store (TCC)
+# NSDI '27 Artifact: CXL FPGA Key-Value Store (TCC)
 
 This repository contains the artifact for our accepted NSDI '27 paper ([`nsdi27fall-paper604.pdf`](nsdi27fall-paper604.pdf)), including the host-side software, Linux kernel modules, experiment/plotting scripts, reference paper data, and accelerator SystemVerilog RTL with Verilator tests.
 
 ## Repository Layout
 
-- [`nsdi27fall-paper604.pdf`](nsdi27fall-paper604.pdf) — Accepted NSDI '27 paper.
-- [`host/`](host/README.md) — CXL FPGA KV-store host code (`hash/nsdi/e2e_policy.cpp`), kernel drivers (`dma/`, `cust_log/`), udev rule (`udev/`), Figure 8 & 9 sweep/plotting scripts, reference CSVs/logs (`paper_reference/`), and end-to-end runner (`reproduce.sh`).
-- [`hw/`](hw/README.md) — Accelerator RTL (`memcache/accel.sv`, `cam/`, `request_gen/`, `common/`), clean-room stubs (`mock/`), and Verilator lint/unit-test `Makefile`.
+- [`nsdi27fall-paper604.pdf`](nsdi27fall-paper604.pdf): Accepted NSDI '27 paper.
+- [`host/`](host/README.md): CXL FPGA KV-store host code (`hash/nsdi/e2e_policy.cpp`), kernel drivers (`dma/`, `cust_log/`), udev rule (`udev/`), Figure 8 & 9 sweep/plotting scripts, reference CSVs/logs (`paper_reference/`), and end-to-end runner (`reproduce.sh`).
+- [`hw/`](hw/README.md): Accelerator RTL (`memcache/accel.sv`, `cam/`, `request_gen/`, `common/`), clean-room stubs (`mock/`), and Verilator lint/unit-test `Makefile`.
 
 ## Artifact Claims & Scope
 
@@ -29,7 +29,7 @@ This repository contains the artifact for our accepted NSDI '27 paper ([`nsdi27f
 Hardware experiments require access to our Intel Agilex CXL FPGA server:
 
 1. Post your **SSH public key** in the HotCRP artifact discussion (no personal email or identifying info needed).
-2. We will add your key to an unprivileged evaluator account (in the `fpga` group—no `sudo` required) and reply on HotCRP with the username and Cloudflare Tunnel hostname.
+2. We will add your key to an unprivileged evaluator account (in the `fpga` group, no `sudo` required) and reply on HotCRP with the username and Cloudflare Tunnel hostname.
 3. Add the following to your local `~/.ssh/config` and connect via `ssh <user>@<hostname>`:
    ```sshconfig
    Host <hostname>
@@ -60,7 +60,7 @@ cd host
 ./reproduce.sh --quick
 ```
 
-*(If running on your own freshly booted host rather than our pre-configured testbed, run `./setup.sh` once per boot first—requires `sudo`.)*
+*(If running on your own freshly booted host rather than our pre-configured testbed, run `./setup.sh` once per boot first; requires `sudo`.)*
 
 What `--quick` checks:
 1. Verifies `/dev/fpga_buf`, `/dev/cust_log`, PCIe BAR `0000:2a:00.1/resource2`, and `/dev/shm/.agilex_kv_setup`.
