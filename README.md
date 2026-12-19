@@ -7,7 +7,7 @@
 ## Scope
 
 - Reproduces **Figures 8(a-f)** and **Figure 9** on our Intel Agilex CXL FPGA testbed, plus standalone RTL lint and Verilator unit tests (`hw/`).
-- Proprietary Intel/Altera R-Tile CXL IP and Quartus projects (Tables 2-3) are excluded due to licensing (replaced by `hw/mock/` for Verilator). Separate-platform experiments (Figures 6, 10, 11) are out of scope.
+- Proprietary Intel/Altera R-Tile CXL IP and Quartus projects (Tables 2-3) are excluded due to licensing (replaced by `hw/mock/` for Verilator).
 
 ## Hardware Access
 
