@@ -1,6 +1,6 @@
 # NSDI '27 Artifact: CXL FPGA Key-Value Store (TCC)
 
-- [`nsdi27fall-paper604.pdf`](nsdi27fall-paper604.pdf): Accepted paper.
+- [Runtime-Adaptive, Performance-Optimized Host-Accelerator Interfaces over Coherent Interconnects](nsdi27fall-paper604.pdf)
 - [`host/`](host/README.md): Host code, kernel drivers (`dma/`, `cust_log/`), Figure 8 & 9 sweep/plotting scripts, `paper_reference/` data, and `reproduce.sh`.
 - [`hw/`](hw/README.md): Accelerator RTL (`memcache/accel.sv`, `cam/`, `request_gen/`, `common/`), clean-room `mock/` stubs, and Verilator `Makefile`/tests.
 
